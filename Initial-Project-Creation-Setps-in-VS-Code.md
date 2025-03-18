@@ -36,3 +36,21 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
   "ingredients": ["spinach", "olive oil"],
   "healthGoal": "heart_health"
 }
+
+
+Api samples:
+// Login/Register
+const response = await authAPI.login(email, password);
+await AsyncStorage.setItem('@auth_token', response.data.token);
+
+// Get Recipes
+const recipes = await recipeAPI.getRecipes();
+// Display in RecipeList component
+
+// Get Single Recipe
+const recipe = await recipeAPI.getRecipeById(id);
+// Display in RecipeCard component
+
+// Analyze Ingredients
+const analysis = await recipeAPI.analyzeIngredients(ingredients);
+// Display results
