@@ -14,3 +14,25 @@ npm i --save-dev @types/react
 npm i --save-dev expo 
 npx expo start
 npm install -g expo-cli
+
+
+API Authentication: 
+
+POST /api/auth/login
+{
+  "username": "user@example.com",
+  "password": "password123"
+}
+Response:
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIs..."
+}
+
+Use Token in Protected Endpoints:
+POST /api/analyze
+Authorization: Bearer eyJhbGciOiJIUzI1NiIs...
+{
+  "ingredients": ["spinach", "olive oil"],
+  "healthGoal": "heart_health"
+}
